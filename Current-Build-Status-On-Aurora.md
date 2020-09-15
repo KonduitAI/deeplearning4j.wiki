@@ -96,6 +96,13 @@ cd tests_cpu
 ../blasbuild/cpu/tests_cpu/layers_tests/runtests
 ```
 
+Files that crash NCC with optimizations enabled (terminates with SIGSEGV):
+ * libnd4j/include/loops/cpu/compilation_units/reduce_float_0.cpp
+ * libnd4j/include/loops/cpu/compilation_units/reduce_float_3.cpp
+ * libnd4j/include/loops/cpu/compilation_units/broadcast_p3.cpp
+ * libnd4j/include/loops/cpu/compilation_units/broadcast_p4.cpp
+ * libnd4j/include/loops/cpu/compilation_units/broadcast_p12.cpp
+
 Summary of test results excluding crashing tests:
 
 (Tests currently run 1000x more slowly when compiler optimizations are enabled.
