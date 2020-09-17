@@ -1,13 +1,13 @@
 Introduction
 ============
-This page contains the current build status of libnd4j (sa_aurora based on deeplearning4j-1.0.0-beta7) on Aurora using NCC 3.0.8.
+This page contains the current build status of libnd4j and nd4j-aurora (sa_aurora based on deeplearning4j-1.0.0-beta7) on Aurora using NCC 3.0.8.
 
 **Note**: This page is maintained manually so may not always be up-to-date.
 
 
 Debug build without optimizations or OpenMP
 -------------------------------------------
-Build commands:
+### Build commands for libnd4j tests:
 ```
 git clone https://github.com/KonduitAI/deeplearning4j
 cd deeplearning4j/libnd4j
@@ -84,9 +84,31 @@ Segmentation fault
 ```
 
 
+### Build commands for nd4j-aurora
+```
+git clone https://github.com/KonduitAI/deeplearning4j
+cd deeplearning4j
+git checkout sa_aurora
+mvn clean install -Dlibnd4j.aurora -Dlibnd4j.build=debug -Dmaven.test.skip
+```
+
+Sample execution of an example:
+```
+git clone https://github.com/KonduitAI/deeplearning4j-examples
+cd deeplearning4j-examples/nd4j-ndarray-examples
+mvn clean compile exec:java -Dexec.mainClass=org.nd4j.examples.quickstart.Nd4jEx1_INDArrayBasics -Dnd4j.backend=nd4j-aurora
+```
+
+Currently tested working examples:
+ * Everything from nd4j-ndarray-examples outputs correct results except:
+   - Nd4jEx13_Serialization and NumpyCheatSheat (because serialization is currently not supported)
+   - WorkspacesExample (because of bugs? currently debugging...)
+ * LeNetMNIST from dl4j-examples, which outputs incorrect results even without workspaces (because of bugs? currently debugging...)
+
+
 Release build with optimizations and OpenMP
 -------------------------------------------
-Build commands:
+### Build commands for libnd4j tests
 ```
 git clone https://github.com/KonduitAI/deeplearning4j
 cd deeplearning4j/libnd4j
