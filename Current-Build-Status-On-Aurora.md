@@ -102,8 +102,7 @@ mvn clean compile exec:java -Dexec.mainClass=org.nd4j.examples.quickstart.Nd4jEx
 Currently tested working examples:
  * Everything from nd4j-ndarray-examples outputs correct results except:
    - Nd4jEx13_Serialization and NumpyCheatSheat (because serialization is currently not supported)
-   - WorkspacesExample (because of bugs? currently debugging...)
- * LeNetMNIST from dl4j-examples, which outputs incorrect results even without workspaces (because of bugs? currently debugging...)
+ * LeNetMNIST from dl4j-examples runs correctly until iteration 80, but then diverges (because of bugs? currently debugging...)
 
 
 Release build with optimizations and OpenMP
